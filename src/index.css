@@ -1,0 +1,366 @@
+/* ===================== GLOBAL ===================== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  background: #f8f9fb;
+}
+
+/* ===================== LAYOUT ===================== */
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main {
+  flex: 1;
+  padding: 32px;
+}
+
+/* ===================== SIDEBAR ===================== */
+.sidebar {
+  width: 240px;
+  padding: 24px;
+  background: white;
+  display: flex;
+  flex-direction: column;
+}
+
+.logo {
+  margin-bottom: 24px;
+}
+
+.nav-item {
+  display: block;
+  padding: 12px 0;
+  text-decoration: none;
+  color: #111;
+  font-weight: 500;
+}
+
+.nav-item.active {
+  color: #6c5ce7;
+}
+
+.download-btn {
+  margin-top: auto;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+}
+
+/* ===================== TOPBAR ===================== */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.search {
+  width: 320px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+  outline: none;
+}
+
+.profile .avatar {
+  width: 40px;
+  height: 40px;
+  background: #6c5ce7;
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+/* ===================== CARDS ===================== */
+.card {
+  background: white;
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+}
+
+.banner {
+  background: linear-gradient(135deg, #6c5ce7, #a29bfe);
+  color: white;
+  padding: 32px;
+  border-radius: 20px;
+  margin-bottom: 32px;
+}
+
+/* ===================== DISCOVER ===================== */
+.popular-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.radio-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+.play-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #6c5ce7;
+  color: white;
+  cursor: pointer;
+}
+
+.recommend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.recommend-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3f4f6;
+  font-weight: 500;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  margin-top: 32px;
+}
+
+/* ===================== AUTH PAGE ===================== */
+.auth-bg {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffd194, #ffb347);
+  position: relative;
+}
+
+.auth-card-wide {
+  width: 900px;
+  background: white;
+  border-radius: 28px;
+  padding: 28px;
+  box-shadow: 0 40px 100px rgba(0,0,0,0.15);
+  position: relative;
+}
+
+/* Tabs */
+.auth-top-tabs {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  display: flex;
+  gap: 12px;
+}
+
+.auth-top-tabs button {
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  background: #eee;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.auth-top-tabs .active {
+  background: #f59e9e;
+  color: white;
+}
+
+/* Split */
+.auth-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  height: 100%;
+}
+
+/* LEFT PANEL */
+.auth-left {
+  background: #f7dcd4;
+  border-radius: 24px;
+  margin: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🔥 INTENTIONAL DUPLICATION */
+.auth-lottie-pair {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.auth-lottie {
+  width: 160px;     /* SAME SIZE — locked */
+  height: auto;
+  flex-shrink: 0;
+}
+
+/* RIGHT PANEL */
+.auth-right {
+  padding: 56px 60px;
+}
+
+.auth-desc {
+  color: #6b7280;
+  margin: 12px 0 24px;
+}
+
+.genres-title {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.genre-cards {
+  display: flex;
+  gap: 16px;
+  margin: 14px 0 24px;
+}
+
+.genre-card {
+  width: 120px;
+  height: 140px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+}
+
+.genre-card.jazz {
+  background: #dcdcff;
+}
+
+.genre-card.rock {
+  background: #d6e4f0;
+}
+
+/* Inputs & Button */
+.auth-main-btn {
+  margin-top: 16px;
+  width: 100%;
+  padding: 14px;
+  border-radius: 16px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.auth-error {
+  color: #ef4444;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+/* ===================== ANIMATIONS ===================== */
+.animate-card {
+  animation: cardEnter 0.6s ease forwards;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ===================== DARK MODE ===================== */
+.dark {
+  background: #0f172a;
+  color: white;
+}
+
+.dark .sidebar,
+.dark .card {
+  background: #1e293b;
+}
+
+.dark .search {
+  background: #1e293b;
+  border-color: #334155;
+  color: white;
+}
+
+.dark .nav-item {
+  color: #cbd5f5;
+}
+
+.dark .nav-item.active {
+  color: #a78bfa;
+}
+
+/* ===================== RESPONSIVE ===================== */
+@media (max-width: 900px) {
+  .auth-card-wide {
+    width: 90%;
+  }
+
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-left {
+    height: 320px;
+    margin-bottom: 20px;
+  }
+}
+
+/* ACCOUNT SECTION IN SIDEBAR */
+.sidebar-account {
+  margin-top: auto;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.account-item {
+  font-size: 14px;
+  color: #374151;
+}
+
+.logout-btn {
+  background: none;
+  border: none;
+  text-align: left;
+  padding: 12px 0;
+  cursor: pointer;
+  font-weight: 500;
+  color: #ef4444;
+}
+
+.logout-btn:hover {
+  opacity: 0.8;
+}
