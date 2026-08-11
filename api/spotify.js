@@ -2,8 +2,8 @@
 let cachedToken = null;
 let tokenExpiresAt = 0;
 
-const CLIENT_ID = process.env.VITE_SPOTIFY_CLIENT_ID || "46563f523f6e467989200b2ad32b8a18";
-const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET || "f5f02f5275a449dba954b2e003b4b361";
+const CLIENT_ID = process.env.VITE_SPOTIFY_CLIENT_ID || "";
+const CLIENT_SECRET = process.env.SPOTIFY_CLIENT_SECRET || "";
 
 async function getAccessToken() {
   const now = Date.now();
