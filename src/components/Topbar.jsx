@@ -1,81 +1,52 @@
-import { useContext, useState } from "react";
-import { ThemeContext } from "../ThemeContext";
-import { AuthContext } from "../AuthContext";
+import { useContext } from "react";
 import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../AuthContext";
+import { useTheme } from "../ThemeContext";
 
-export default function Topbar({ query, setQuery }) {
-  const { dark, setDark } = useContext(ThemeContext);
-  const { user, logout } = useContext(AuthContext);
+export default function Topbar({ title, subtitle, query, setQuery, showSearch = true }) {
+  const { user } = useContext(AuthContext);
+  const { dark, toggleTheme } = useTheme();
   const navigate = useNavigate();
 
-  const [open, setOpen] = useState(false);
-
-  const handleLogout = () => {
-    logout();
-    navigate("/auth");
-    setOpen(false);
-  };
+  const initials = user?.name
+    ? user.name.split(" ").map((n) => n[0]).join("").toUpperCase().slice(0, 2)
+    : "?";
 
   return (
     <div className="topbar">
-      <input
-        type="text"
-        placeholder="Search songs, artists, radio"
-        className="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-      />
+      <div className="topbar-left">
+        {title && <h1 className="topbar-title">{title}</h1>}
+        {subtitle && <p className="topbar-sub">{subtitle}</p>}
+      </div>
 
       <div className="topbar-right">
-        <button className="theme-toggle" onClick={() => setDark(!dark)}>
-          {dark ? "🌞" : "🌙"}
+        {showSearch && (
+          <div className="search-wrap">
+            <span className="search-icon">🔍</span>
+            <input
+              className="search"
+              type="text"
+              placeholder="Search songs, artists..."
+              value={query || ""}
+              onChange={(e) => setQuery && setQuery(e.target.value)}
+            />
+          </div>
+        )}
+
+        <button
+          className="icon-btn"
+          onClick={toggleTheme}
+          title={dark ? "Switch to Light" : "Switch to Dark"}
+        >
+          {dark ? "☀️" : "🌙"}
         </button>
 
-        <div className="profile" onClick={() => setOpen(!open)}>
-          <div className="avatar">
-            {user ? user.name?.[0] || "U" : "?"}
-          </div>
-
-          {open && (
-            <div className="dropdown">
-              {!user && (
-                <button
-                  onClick={() => {
-                    navigate("/login");
-                    setOpen(false);
-                  }}
-                >
-                  Sign In
-                </button>
-              )}
-
-              {user && (
-                <>
-                  <button
-                    onClick={() => {
-                      navigate("/profile");
-                      setOpen(false);
-                    }}
-                  >
-                    Profile
-                  </button>
-
-                  <button
-                    onClick={() => {
-                      navigate("/settings");
-                      setOpen(false);
-                    }}
-                  >
-                    Settings
-                  </button>
-
-                  <button onClick={handleLogout}>
-                    Logout
-                  </button>
-                </>
-              )}
-            </div>
-          )}
+        <div
+          className="topbar-avatar"
+          onClick={() => navigate("/profile")}
+          title="Go to Profile"
+        >
+          {initials}
         </div>
       </div>
     </div>

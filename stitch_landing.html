@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Mind The Music | Premium Music Streaming</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#322f35",
+                        "inverse-primary": "#6750a4",
+                        "on-surface": "#e6e0e9",
+                        "primary-fixed": "#e9ddff",
+                        "secondary": "#cdc0e9",
+                        "on-secondary-fixed": "#1f1635",
+                        "on-error-container": "#ffdad6",
+                        "on-primary-container": "#e0d2ff",
+                        "error-container": "#93000a",
+                        "on-surface-variant": "#cbc4d2",
+                        "on-secondary-container": "#bfb2da",
+                        "on-tertiary-fixed": "#241a00",
+                        "surface-variant": "#36343a",
+                        "outline-variant": "#494551",
+                        "surface-container-highest": "#36343a",
+                        "surface-container-high": "#2b292f",
+                        "surface-bright": "#3b383e",
+                        "surface": "#141218",
+                        "on-secondary-fixed-variant": "#4b4263",
+                        "on-secondary": "#342b4b",
+                        "on-tertiary": "#3e2e00",
+                        "on-error": "#690005",
+                        "tertiary-container": "#c9a74d",
+                        "on-background": "#e6e0e9",
+                        "secondary-container": "#4d4465",
+                        "surface-container": "#211f24",
+                        "on-tertiary-container": "#503d00",
+                        "primary-container": "#6750a4",
+                        "surface-tint": "#cfbcff",
+                        "tertiary": "#e7c365",
+                        "surface-container-low": "#1d1b20",
+                        "inverse-surface": "#e6e0e9",
+                        "secondary-fixed": "#e9ddff",
+                        "on-primary-fixed": "#22005d",
+                        "outline": "#948e9c",
+                        "on-tertiary-fixed-variant": "#594400",
+                        "on-primary": "#381e72",
+                        "error": "#ffb4ab",
+                        "background": "#141218",
+                        "tertiary-fixed-dim": "#e7c365",
+                        "on-primary-fixed-variant": "#4f378a",
+                        "primary": "#cfbcff",
+                        "surface-dim": "#141218",
+                        "primary-fixed-dim": "#cfbcff",
+                        "surface-container-lowest": "#0f0d13",
+                        "tertiary-fixed": "#ffdf93",
+                        "secondary-fixed-dim": "#cdc0e9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "unit": "4px",
+                        "container-max": "1440px",
+                        "margin-desktop": "40px",
+                        "margin-mobile": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-sm": ["Inter"],
+                        "display-sm": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "label-sm": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"],
+                        "label-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-sm": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "display-sm": ["36px", { "lineHeight": "1.2", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+                        "headline-lg": ["30px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["28px", { "lineHeight": "34px", "fontWeight": "700" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "600" }]
+                    }
+                },
+            },
+        }
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-panel {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(32px);
+            border-top: 1px solid rgba(255, 255, 255, 0.15);
+            border-left: 1px solid rgba(255, 255, 255, 0.15);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #7c3aed, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .bg-gradient-accent {
+            background: linear-gradient(135deg, #7c3aed, #10b981);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.5);
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeInUp 0.8s ease-out forwards;
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="bg-background text-on-surface overflow-x-hidden min-h-screen relative">
+<!-- Ambient Background -->
+<div class="fixed inset-0 z-[-1] pointer-events-none opacity-40">
+<!-- STITCH_SHADER_START:ANIMATION_3 class="absolute inset-0 w-full h-full" -->
+<div class="absolute inset-0 w-full h-full" style="display:block;">
+<canvas id="shader-canvas-ANIMATION_3" style="display:block;width:100%;height:100%"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('shader-canvas-ANIMATION_3');
+
+  // Sync the WebGL drawing-buffer size with the CSS-driven layout size.
+  // This fires on initial layout and whenever the element is resized.
+  function syncSize() {
+    const w = canvas.clientWidth  || 1280;
+    const h = canvas.clientHeight || 720;
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width  = w;
+      canvas.height = h;
+    }
+  }
+  if (typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncSize).observe(canvas);
+  }
+  syncSize();
+
+  const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+  if (!gl) return;
+  const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+  const fs = `precision highp float;
+uniform float u_time;
+uniform vec2 u_resolution;
+varying vec2 v_texCoord;
+
+void main() {
+    vec2 uv = v_texCoord;
+    
+    // Create a flowing fluid-like gradient
+    float t = u_time * 0.2;
+    
+    // Animated noise-like patterns
+    float n1 = sin(uv.x * 3.0 + t) * cos(uv.y * 2.0 - t * 0.5);
+    float n2 = sin(uv.y * 4.0 - t * 1.2) * cos(uv.x * 2.5 + t * 0.8);
+    
+    // Mix purple and green based on coordinates and noise
+    vec3 color1 = vec3(0.486, 0.227, 0.929); // #7c3aed
+    vec3 color2 = vec3(0.063, 0.725, 0.506); // #10b981
+    vec3 bgColor = vec3(0.05, 0.05, 0.07); // Very dark background
+    
+    float mixVal = smoothstep(-1.0, 1.0, n1 + n2 + (uv.x - 0.5) * 2.0);
+    vec3 gradient = mix(color1, color2, mixVal);
+    
+    // Subtle pulsing vignette
+    float dist = distance(uv, vec2(0.5));
+    float vignette = 1.0 - smoothstep(0.4, 1.5, dist);
+    
+    // Combine with dark background for a premium look
+    vec3 finalColor = mix(bgColor, gradient, 0.15 * vignette);
+    
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+  function cs(type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, cs(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, cs(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  gl.useProgram(prog);
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+  const pos = gl.getAttribLocation(prog, 'a_position');
+  gl.enableVertexAttribArray(pos);
+  gl.vertexAttribPointer(pos, 2, gl.FLOAT, false, 0, 0);
+  const uTime = gl.getUniformLocation(prog, 'u_time');
+  const uRes = gl.getUniformLocation(prog, 'u_resolution');
+  const uMouse = gl.getUniformLocation(prog, 'u_mouse');
+
+  // u_mouse is in pixel coordinates matching u_resolution (ShaderToy convention).
+  // Shaders that need normalized coords should use: u_mouse / u_resolution.
+  let mouse = { x: canvas.width / 2, y: canvas.height / 2 };
+  window.addEventListener('mousemove', (event) => {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      const nx = (event.clientX - rect.left) / rect.width;
+      const ny = 1.0 - (event.clientY - rect.top) / rect.height;
+      mouse.x = nx * canvas.width;
+      mouse.y = ny * canvas.height;
+    }
+  });
+
+  function render(t) {
+    if (typeof ResizeObserver === 'undefined') syncSize();
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    if (uTime) gl.uniform1f(uTime, t * 0.001);
+    if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+    if (uMouse) gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    requestAnimationFrame(render);
+  }
+  render(0);
+})();
+</script>
+</div>
+<!-- STITCH_SHADER_END:ANIMATION_3 -->
+</div>
+<!-- Navigation -->
+<nav class="fixed top-0 w-full bg-surface/60 backdrop-blur-xl border-b border-white/10 shadow-sm z-50">
+<div class="flex justify-between items-center px-margin-desktop h-20 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<img alt="Mind The Music Logo" class="h-8 w-8 object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhrpyJva4pmR1Kqo7j0f-JkgY8jnB_xK0g64odbOgm9uYPJPqEoS7Ij0bCcAQWmi-Nsydbnhruerwn4oJwg0qW3L8bLWFEWyyOxvg7dqh3-CCFqHH65w6i2E-Sp2Hw3hjzLzymetxwdfXSniNLLD2KZP84o3UsIZf5zvRqQ0wS2XR0rHkVaN6_hT7v6fu-PoIvB9dVwuiclFr7rwuGdy3TvmFULH6DDFDit76kjfTJf1wbgwUhLUXd26YrUjsolx2tIHdfUetCiQ"/>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Mind The Music</span>
+</div>
+<div class="hidden md:flex gap-8">
+<a class="font-body-md text-body-md text-primary font-bold border-b-2 border-primary pb-1 hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform" href="#">Features</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform" href="#">Live Charts</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform" href="#">Equalizer</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform" href="#">Playlists</a>
+<a class="font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform" href="#">Analytics</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2 rounded-full font-label-md text-label-md hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform glow-button">
+                Open App 🚀
+            </button>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto space-y-32">
+<!-- Hero Section -->
+<section class="flex flex-col lg:flex-row items-center justify-between gap-12 mt-12 fade-in-up">
+<div class="flex-1 space-y-8 z-10 text-center lg:text-left">
+<h1 class="font-display-lg text-display-lg font-extrabold tracking-tight">
+                    Feel Every Beat.<br/>
+<span class="text-gradient">Sync Every Lyric.</span>
+</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto lg:mx-0">
+                    Stream live daily top 50 hits, real-time synchronized karaoke lyrics, 5-band audio equalizer, HD YouTube music videos, and custom playlists.
+                </p>
+<div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+<button class="bg-gradient-accent text-white px-8 py-4 rounded-full font-label-md text-label-md glow-button transition-all duration-300 transform hover:scale-105 shadow-lg">
+                        Stream Free Now 🎧
+                    </button>
+<button class="glass-panel text-on-surface px-8 py-4 rounded-full font-label-md text-label-md hover:bg-white/10 transition-colors border border-outline-variant">
+                        View Features 📊
+                    </button>
+</div>
+</div>
+<div class="flex-1 w-full max-w-lg relative perspective-1000">
+<div class="absolute inset-0 bg-primary/20 blur-3xl rounded-full scale-150 z-[-1]"></div>
+<div class="glass-panel rounded-2xl p-6 shadow-2xl border border-white/10 rotate-y-[-5deg] rotate-x-[5deg] transform-style-3d hover:rotate-0 transition-transform duration-700">
+<div class="aspect-square bg-surface-container rounded-xl overflow-hidden mb-6 relative group">
+<div class="bg-cover bg-center w-full h-full opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="A highly detailed 50-100 word prompt describing a futuristic, neon-lit digital album cover featuring abstract geometric soundwaves and vibrant purple to emerald green gradients, set in a deep dark space to evoke a premium electronic music aesthetic. Soft glowing highlights emphasize the high-tech, seamless glassmorphic nature of the visual." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuByZURZfiJpJkA6qI6I1_kmY-HoNYJwM5WC36sl4nNQhkgJl_9AjKi2KBXtHAHd0WehW7TehdnvfvgocsH_sxLEKzMnPafwkOV0MHakBhoStpZfRCjuEe7gnthNK-W3jNwH8YQXA4gqZQoSaV0SssJevdRhArFpH1mlGG71zlmSNq6MgSFHgZztkcluRjjEYm0dLY3dEQclaSmpGT-1Wy3_sIstxi9KnXhDHFpPtxuQ3Jye9r594CJhl0CnHZ2zUYe8UHyVwbj_SQ')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent flex items-end p-4">
+<div class="w-full">
+<div class="text-center font-headline-sm text-headline-sm mb-2 text-white">Midnight City</div>
+<div class="h-1 w-full bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-1/3"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex justify-center gap-6 text-on-surface-variant">
+<span class="material-symbols-outlined text-3xl hover:text-primary cursor-pointer transition-colors" data-icon="skip_previous">skip_previous</span>
+<span class="material-symbols-outlined text-4xl text-primary hover:text-white cursor-pointer transition-colors" data-icon="play_circle" data-weight="fill">play_circle</span>
+<span class="material-symbols-outlined text-3xl hover:text-primary cursor-pointer transition-colors" data-icon="skip_next">skip_next</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid -->
+<section class="space-y-12 fade-in-up delay-100">
+<div class="text-center">
+<h2 class="font-display-sm text-display-sm mb-4">Premium Audio Experience</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Designed to recede into the background so the music takes center stage.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+<!-- Card 1 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="trending_up">trending_up</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Live Daily Top 50 Charts</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Stay updated with the most streamed tracks globally, refreshed in real-time.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="mic">mic</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Synced Karaoke Lyrics</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Sing along with perfectly timed, line-by-line lyric synchronization.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="equalizer">equalizer</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Pro Audio Equalizer</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Fine-tune your sound with a professional 5-band parametric equalizer.</p>
+</div>
+<!-- Card 4 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="picture_in_picture">picture_in_picture</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Pop-out Music Videos</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Watch HD videos seamlessly in a Picture-in-Picture floating window.</p>
+</div>
+<!-- Card 5 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="queue_music">queue_music</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Custom Playlists System</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Curate your perfect vibe with emoji-tagged custom collections.</p>
+</div>
+<!-- Card 6 -->
+<div class="glass-panel p-8 rounded-2xl hover:-translate-y-2 transition-transform duration-300 group">
+<div class="bg-primary/20 w-14 h-14 rounded-full flex items-center justify-center mb-6 group-hover:bg-primary/40 transition-colors">
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="history">history</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-3">Listening Stats &amp; History</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your musical journey with detailed playback analytics.</p>
+</div>
+</div>
+</section>
+<!-- Stats Section -->
+<section class="text-center space-y-6 fade-in-up delay-200 py-12 relative">
+<div class="absolute inset-0 bg-gradient-accent opacity-5 blur-3xl rounded-full z-[-1]"></div>
+<div class="flex flex-col md:flex-row justify-center gap-12 items-center">
+<div>
+<div class="font-display-lg text-display-lg text-primary font-black">1M+</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mt-2">Tracks Streamed</div>
+</div>
+<div class="h-16 w-px bg-white/10 hidden md:block"></div>
+<div>
+<div class="font-display-lg text-display-lg text-secondary font-black">100%</div>
+<div class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mt-2">Free Web App</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest w-full py-12 border-t border-white/5 relative z-10">
+<div class="flex flex-col md:flex-row justify-between items-center px-margin-desktop gap-gutter w-full max-w-container-max mx-auto">
+<div class="font-headline-sm text-headline-sm text-on-surface font-bold">
+                Mind The Music
+            </div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-tertiary transition-colors opacity-100 hover:opacity-80" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-tertiary transition-colors opacity-100 hover:opacity-80" href="#">Terms of Service</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-tertiary transition-colors opacity-100 hover:opacity-80" href="#">Contact Us</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-tertiary transition-colors opacity-100 hover:opacity-80" href="#">Help Center</a>
+</div>
+<div class="font-label-md text-label-md text-secondary">
+                © 2024 Mind The Music. All rights reserved.
+            </div>
+</div>
+</footer>
+<!-- Interactive Player Bar Preview (Fixed Bottom on Desktop, hidden on mobile for cleaner layout) -->
+<div class="fixed bottom-0 w-full glass-panel h-20 z-40 hidden lg:flex items-center justify-between px-8 border-t border-white/10">
+<div class="flex items-center gap-4 w-1/4">
+<div class="h-12 w-12 bg-surface-container rounded flex-shrink-0" data-alt="A highly detailed 50-100 word prompt describing a miniature square album cover thumbnail featuring deep dark aesthetic with a subtle glowing neon purple grid, representing electronic music playback UI component in a sleek modern design style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCaFf0vVFqp1RNfurXl4DX7whOU1ynAyqHUEvYtn5mh_O1Vy3r3DW97k9UfKuYnJztGZcUa33O1NZ_G2QRNRcXh0OxK2WNUC84NVNAIu9RDGVTOI8oCb-XVVd3zD9ZxKaIUx7rk_cY27mhsspQa3R371CPExdG3zK1gmSsE5Vt7vx3MoKYf22AWAa3Iy1srFcRCGbB9Qz6EIizeJN7LVBSo4VBF0aDNzb15D1UBHCenVGEzH7458zSvGzuKJLEFVsCWQyAVdn-sbA')"></div>
+<div class="truncate">
+<div class="font-label-md text-label-md text-white truncate">Neon Nights</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant truncate">Synthwave Collective</div>
+</div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center gap-2 max-w-xl">
+<div class="flex items-center gap-6 text-on-surface">
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors text-xl" data-icon="shuffle">shuffle</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors text-2xl" data-icon="skip_previous">skip_previous</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors text-4xl" data-icon="play_circle" data-weight="fill">play_circle</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors text-2xl" data-icon="skip_next">skip_next</span>
+<span class="material-symbols-outlined hover:text-primary cursor-pointer transition-colors text-xl" data-icon="repeat">repeat</span>
+</div>
+<div class="w-full flex items-center gap-3">
+<span class="font-label-sm text-label-sm text-on-surface-variant">1:24</span>
+<div class="h-1 flex-1 bg-surface-container rounded-full group cursor-pointer relative">
+<div class="h-full bg-secondary w-1/3 rounded-full relative">
+<div class="absolute right-0 top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full opacity-0 group-hover:opacity-100 transition-opacity"></div>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">3:45</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2 w-1/4 justify-end">
+<span class="px-3 py-1 bg-white/10 rounded-full font-label-sm text-label-sm cursor-pointer hover:bg-white/20 transition-colors">Pop</span>
+<span class="px-3 py-1 bg-white/10 rounded-full font-label-sm text-label-sm cursor-pointer hover:bg-white/20 transition-colors">EDM</span>
+</div>
+</div>
+</body></html>
