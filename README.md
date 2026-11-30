@@ -39,8 +39,6 @@
 
 ## About the Project
 
-Describe the problem, your solution, and why it matters, in 3-5 sentences.
-
 Mind The Music is a high-performance, feature-rich web music streaming & audiophile platform built with **React 19**, **Vite 7**, and the **Web Audio API**. It combines a standalone enterprise SaaS landing page with a music streaming application featuring synchronized karaoke lyrics, a parametric 5-band equalizer, pop-out HD music videos, and real-time daily chart movement trends. The platform addresses the need for a modern, immersive music streaming experience with enterprise-grade aesthetics and high-fidelity audio processing directly in the browser.
 
 ## Key Features
@@ -159,17 +157,6 @@ POST /api/example
 ## Project Structure
 
 ```
-repo/
-├── app/              # Application code
-├── tests/            # Test files
-├── docs/             # Images and documentation
-├── .env.example
-├── requirements.txt
-├── README.md
-└── LICENSE
-```
-
-```
 Mind-The-Music/
 ├── public/                 # Static assets & icons
 ├── src/
@@ -201,7 +188,7 @@ Briefly describe where and how the project is deployed, including build and star
 - [ ] Planned feature one
 - [ ] Planned feature two
 
-See [open issues](https://github.com/username/repo/issues) for more.
+See [open issues](https://github.com/SumitNagesia123/Mind-The-Music/issues) for more.
 
 ## Contributing
 
