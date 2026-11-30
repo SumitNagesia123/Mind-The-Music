@@ -39,7 +39,7 @@
 
 ## About the Project
 
-Mind The Music is a high-performance, feature-rich web music streaming & audiophile platform built with **React 19**, **Vite 7**, and the **Web Audio API**. It combines a standalone enterprise SaaS landing page with a music streaming application featuring synchronized karaoke lyrics, a parametric 5-band equalizer, pop-out HD music videos, and real-time daily chart movement trends. The platform addresses the need for a modern, immersive music streaming experience with enterprise-grade aesthetics and high-fidelity audio processing directly in the browser.
+Mind The Music is a high-performance, feature-rich web music streaming & audiophile platform built with **React 19**, **Vite 7**, and the **Web Audio API**. It combines a standalone enterprise SaaS landing page with a music streaming application featuring synchronized karaoke lyrics, a parametric 5-band equalizer, pop-out HD music videos, and real-time daily chart movement trends. The platform addresses the need for a modern, immersive music streaming experience with enterprise-grade aesthetics directly in the browser.
 
 ## Key Features
 
